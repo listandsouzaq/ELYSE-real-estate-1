@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>ELYSE RESIDENCE | Holistic Luxury</title>
+  <!-- Tailwind + Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    /* custom refinements — luxury details */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0D0D0D;
+      color: #F5F5F5;
+      overflow-x: hidden;
+      scroll-behavior: smooth; /* fallback, GSAP scroll smooth handled */
+    }
+    h1, h2, h3, .cinzel {
+      font-family: 'Cinzel', serif;
+    }
+    /* golden accent sparingly */
+    .accent-gold {
+      color: #C2A46A;
+    }
+    .border-gold\/20 {
+      border-color: rgba(194, 164, 106, 0.2);
+    }
+    .overlay-dark {
+      background: linear-gradient(to top, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.4) 70%);
+    }
+    /* will-change for performance */
+    .will-change-transform {
+      will-change: transform, opacity;
+    }
+    /* custom nav blur */
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(13, 13, 13, 0.6);
+    }
+    /* Swiper custom pagination */
+    .swiper-pagination-bullet {
+      background: #F5F5F5 !important;
+      opacity: 0.4;
+    }
+    .swiper-pagination-bullet-active {
+      opacity: 1;
+      background: #C2A46A !important;
+    }
+    /* mobile menu overlay */
+    .mobile-menu {
+      background: rgba(8, 8, 8, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    /* luxury scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-[#0D0D0D] text-[#F5F5F5] antialiased">
+
+<!-- ========== HEADER (sticky, blur transition) ========== -->
+<header id="mainHeader" class="fixed top-0 left-0 w-full z-50 py-5 px-6 md:px-12 flex items-center justify-between transition-all duration-500 will-change-transform">
+  <!-- Logo -->
+  <div class="text-2xl md:text-3xl cinzel tracking-[0.2em] font-medium text-white">ELYSE</div>
+  
+  <!-- Desktop nav -->
+  <nav class="hidden md:flex items-center space-x-12 text-sm uppercase tracking-wider font-medium">
+    <a href="#home" class="nav-link hover:text-[#C2A46A] transition-colors">Residence</a>
+    <a href="#showcase" class="nav-link hover:text-[#C2A46A] transition-colors">Properties</a>
+    <a href="#values" class="nav-link hover:text-[#C2A46A] transition-colors">Philosophy</a>
+    <a href="#contact" class="nav-link hover:text-[#C2A46A] transition-colors">Contact</a>
+  </nav>
+  
+  <!-- CTA desktop -->
+  <div class="hidden md:block">
+    <a href="#contact" class="border border-[#C2A46A]/40 text-white px-6 py-2.5 text-sm uppercase tracking-widest hover:bg-[#C2A46A] hover:text-[#0D0D0D] transition-all duration-300">Book a visit</a>
+  </div>
+  
+  <!-- Mobile hamburger -->
+  <button id="menuToggle" class="md:hidden text-white focus:outline-none z-50 relative w-8 h-8 flex flex-col justify-center items-end">
+    <span class="hamburger-line block w-6 h-px bg-white mb-1.5 transition-all duration-300"></span>
+    <span class="hamburger-line block w-6 h-px bg-white mb-1.5 transition-all duration-300"></span>
+    <span class="hamburger-line block w-5 h-px bg-white transition-all duration-300"></span>
+  </button>
+</header>
+
+<!-- MOBILE MENU OVERLAY (GSAP animated) -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 flex flex-col items-center justify-center text-white opacity-0 pointer-events-none">
+  <div class="flex flex-col space-y-8 text-3xl cinzel text-center">
+    <a href="#home" class="mobile-link hover:text-[#C2A46A] transition">Home</a>
+    <a href="#showcase" class="mobile-link hover:text-[#C2A46A] transition">Properties</a>
+    <a href="#values" class="mobile-link hover:text-[#C2A46A] transition">Philosophy</a>
+    <a href="#contact" class="mobile-link hover:text-[#C2A46A] transition">Contact</a>
+    <div class="pt-8">
+      <a href="#contact" class="border border-[#C2A46A] px-8 py-3 text-xl uppercase tracking-widest hover:bg-[#C2A46A] hover:text-black transition">Book</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="relative">
+
+  <!-- HERO SECTION (full vh) -->
+  <section id="home" class="relative w-full h-screen flex items-center justify-center overflow-hidden">
+    <!-- BG luxury image (unsplash architecture) -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Luxury villa" class="w-full h-full object-cover opacity-80" loading="eager" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    
+    <!-- Hero content -->
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div class="overflow-hidden mb-6">
+        <h1 class="cinzel text-6xl md:text-8xl lg:text-9xl font-bold tracking-wide text-white leading-[1.1] hero-title will-change-transform">ELYSE</h1>
+      </div>
+      <div class="overflow-hidden">
+        <p class="hero-sub text-lg md:text-2xl font-light tracking-[0.3em] uppercase text-white/80 will-change-transform">HOLISTIC LUXURY IN PERFECT HARMONY</p>
+      </div>
+      <div class="hero-cta mt-12 opacity-0 will-change-transform">
+        <span class="inline-block w-16 h-px bg-[#C2A46A] align-middle mr-4"></span>
+        <span class="text-sm uppercase tracking-widest">Discover</span>
+      </div>
+    </div>
+    <!-- subtle parallax indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+      <div class="w-6 h-10 border border-white/30 rounded-full flex justify-center pt-2">
+        <div class="w-1 h-2 bg-white/60 rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION + STATISTICS (sticky left / scroll right) -->
+  <section class="py-24 md:py-32 px-6 md:px-16 grid md:grid-cols-2 gap-16 max-w-7xl mx-auto">
+    <!-- Left sticky headline -->
+    <div class="md:sticky md:top-32 h-fit">
+      <span class="text-[#C2A46A] text-sm tracking-widest uppercase">— The Essence</span>
+      <h2 class="cinzel text-5xl md:text-6xl mt-4 leading-tight">Where silence<br>meets grandeur</h2>
+      <div class="w-20 h-px bg-[#C2A46A]/40 my-8"></div>
+      <p class="text-white/60 text-lg leading-relaxed max-w-md">A sanctuary of refined living, designed for those who seek perfection in every detail.</p>
+    </div>
+    
+    <!-- Right scrolling stats + text -->
+    <div class="space-y-20">
+      <div>
+        <p class="text-white/80 text-lg leading-loose">Elyse Residence is an architectural statement — 64,000 square feet of curated space where privacy and nature converge. Each residence is a masterpiece of minimalism and warmth.</p>
+      </div>
+      
+      <!-- Animated counters -->
+      <div class="grid grid-cols-3 gap-6 text-center border-t border-white/10 pt-12">
+        <div class="stat-item">
+          <div class="text-5xl cinzel font-light flex items-center justify-center">
+            <span class="stat-number" data-target="60">0</span><span>%</span>
+          </div>
+          <p class="text-xs uppercase tracking-widest mt-3 text-white/50">Green space</p>
+        </div>
+        <div class="stat-item">
+          <div class="text-5xl cinzel font-light flex items-center justify-center">
+            <span class="stat-number" data-target="64">0</span><span>k</span>
+          </div>
+          <p class="text-xs uppercase tracking-widest mt-3 text-white/50">Sq. Ft.</p>
+        </div>
+        <div class="stat-item">
+          <div class="text-5xl cinzel font-light flex items-center justify-center">
+            <span class="stat-number" data-target="24">0</span><span>/7</span>
+          </div>
+          <p class="text-xs uppercase tracking-widest mt-3 text-white/50">Concierge</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTY SHOWCASE SLIDER (25 items Swiper) -->
+  <section id="showcase" class="py-20 md:py-28 overflow-hidden">
+    <div class="px-6 md:px-12 mb-12">
+      <span class="text-[#C2A46A] text-sm tracking-widest">— Curated Collection</span>
+      <h2 class="cinzel text-4xl md:text-6xl mt-4">Signature Residences</h2>
+    </div>
+    
+    <!-- Swiper container -->
+    <div class="swiper propertySwiper w-full px-4 md:px-8">
+      <div class="swiper-wrapper">
+        <!-- 25 cards generated via JS to keep HTML clean, but we'll create 25 manually for clarity (no framework) -->
+        <!-- We'll generate using a small JS loop but presented cleanly -->
+      </div>
+      <!-- pagination + navigation -->
+      <div class="swiper-pagination mt-8 !bottom-0 relative"></div>
+    </div>
+  </section>
+
+  <!-- VALUES & AMENITIES (staggered grid) -->
+  <section id="values" class="py-28 px-6 md:px-16 max-w-7xl mx-auto">
+    <div class="text-center md:text-left mb-16">
+      <span class="text-[#C2A46A] tracking-widest text-sm">— Uncompromising values</span>
+      <h2 class="cinzel text-5xl md:text-7xl mt-6">The Elyse standard</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10 md:gap-16">
+      <div class="value-card space-y-4 border-l border-[#C2A46A]/30 pl-6">
+        <div class="text-3xl cinzel text-white/90">01</div>
+        <h3 class="text-2xl cinzel">Holistic Well‑being</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Wellness embedded in architecture: air, light, and silence.</p>
+      </div>
+      <div class="value-card space-y-4 border-l border-[#C2A46A]/30 pl-6">
+        <div class="text-3xl cinzel text-white/90">02</div>
+        <h3 class="text-2xl cinzel">Absolute Discretion</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Privacy by design. Every residence offers secluded tranquility.</p>
+      </div>
+      <div class="value-card space-y-4 border-l border-[#C2A46A]/30 pl-6">
+        <div class="text-3xl cinzel text-white/90">03</div>
+        <h3 class="text-2xl cinzel">Cultural Enrichment</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Curated art, bespoke libraries, and timeless spaces.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT SCROLL SECTION (sticky left / vertical image scroll) -->
+  <section class="split-scroll relative py-20 grid md:grid-cols-2 gap-0 min-h-screen">
+    <!-- Sticky text left -->
+    <div class="md:sticky top-32 h-fit px-6 md:px-12 py-10 flex flex-col justify-center">
+      <span class="text-[#C2A46A] text-sm">— The Experience</span>
+      <h2 class="cinzel text-5xl md:text-7xl mt-6 leading-tight">A journey<br>through light</h2>
+      <p class="text-white/60 max-w-sm mt-8 text-lg">Scroll to explore the interplay of shadow and structure.</p>
+      <div class="mt-10 w-16 h-px bg-[#C2A46A]/40"></div>
+    </div>
+    
+    <!-- Right: vertical images -->
+    <div class="image-stack space-y-8 px-6 md:px-10">
+      <div class="h-[70vh] w-full overflow-hidden rounded-sm">
+        <img src="https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Interior" class="w-full h-full object-cover will-change-transform" loading="lazy">
+      </div>
+      <div class="h-[70vh] w-full overflow-hidden rounded-sm">
+        <img src="https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pool" class="w-full h-full object-cover will-change-transform" loading="lazy">
+      </div>
+      <div class="h-[70vh] w-full overflow-hidden rounded-sm">
+        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Living" class="w-full h-full object-cover will-change-transform" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION (accordion) -->
+  <section class="py-28 px-6 md:px-16 max-w-5xl mx-auto">
+    <h2 class="cinzel text-5xl mb-16">Frequently Asked</h2>
+    <div class="space-y-4">
+      <div class="faq-item border-b border-white/10 pb-4">
+        <button class="faq-question w-full text-left py-4 flex justify-between items-center text-xl cinzel">What is the completion timeline? <span class="text-2xl font-light">+</span></button>
+        <div class="faq-answer hidden text-white/60 pb-4 pr-8">Phase one occupancy begins Q4 2026. Bespoke residences tailored to schedule.</div>
+      </div>
+      <div class="faq-item border-b border-white/10 pb-4">
+        <button class="faq-question w-full text-left py-4 flex justify-between items-center text-xl cinzel">Are pets allowed? <span class="text-2xl font-light">+</span></button>
+        <div class="faq-answer hidden text-white/60 pb-4 pr-8">Yes, Elyse is pet-friendly with dedicated green areas and services.</div>
+      </div>
+      <div class="faq-item border-b border-white/10 pb-4">
+        <button class="faq-question w-full text-left py-4 flex justify-between items-center text-xl cinzel">What concierge services are available? <span class="text-2xl font-light">+</span></button>
+        <div class="faq-answer hidden text-white/60 pb-4 pr-8">24/7 butler, private chef, wellness, and exclusive travel arrangements.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + WHATSAPP INTEGRATION -->
+  <section id="contact" class="relative py-32 px-6 md:px-16">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Luxury contact" class="w-full h-full object-cover opacity-40" loading="lazy">
+      <div class="absolute inset-0 bg-[#0D0D0D]/70"></div>
+    </div>
+    <div class="relative z-10 max-w-3xl mx-auto text-center">
+      <span class="text-[#C2A46A] tracking-[0.3em]">— CONCIERGE</span>
+      <h2 class="cinzel text-5xl md:text-7xl mt-6 mb-10">Request a private viewing</h2>
+      <form class="space-y-6 max-w-xl mx-auto">
+        <input type="text" placeholder="Full Name" class="w-full bg-transparent border-b border-white/30 py-4 px-2 text-white placeholder-white/40 focus:outline-none focus:border-[#C2A46A] transition">
+        <input type="email" placeholder="Email Address" class="w-full bg-transparent border-b border-white/30 py-4 px-2 text-white placeholder-white/40 focus:outline-none focus:border-[#C2A46A] transition">
+        <input type="tel" placeholder="Phone Number" class="w-full bg-transparent border-b border-white/30 py-4 px-2 text-white placeholder-white/40 focus:outline-none focus:border-[#C2A46A] transition">
+        <button class="mt-8 border border-[#C2A46A] px-12 py-4 text-white uppercase tracking-[0.3em] text-sm hover:bg-[#C2A46A] hover:text-[#0D0D0D] transition-all duration-500">Request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-16 px-6 md:px-16 border-t border-white/10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <div>
+        <div class="cinzel text-2xl tracking-widest mb-4">ELYSE</div>
+        <p class="text-white/40 text-sm">© 2026</p>
+      </div>
+      <div>
+        <p class="uppercase text-xs tracking-widest text-white/50 mb-3">Location</p>
+        <p class="text-white/70">Lake Como, Italy</p>
+      </div>
+      <div>
+        <p class="uppercase text-xs tracking-widest text-white/50 mb-3">Contact</p>
+        <p class="text-white/70">concierge@elyse.com<br>+39 031 123456</p>
+      </div>
+      <div>
+        <p class="uppercase text-xs tracking-widest text-white/50 mb-3">Legal</p>
+        <p class="text-white/70 text-sm">Privacy · Terms</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/+916361256367" target="_blank" class="fixed bottom-8 right-6 md:right-10 z-50 bg-[#25D366] text-white px-5 py-4 rounded-full shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform will-change-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.162.579 4.27 1.676 6.086L.045 23.955l5.869-1.631A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.92 0-3.78-.522-5.384-1.505l-.386-.229-3.483.967.93-3.395-.252-.4A9.94 9.94 0 0 1 2 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/><path d="M17.5 14.5c-.3.85-1.5 1.5-2.5 1.5-1.5 0-3.5-1-5-2s-2.5-3-2.5-5c0-1 .5-2 1.5-2.5.3-.2.7-.1.9.2l1 1.5c.2.3.1.7-.1 1l-.5.5c.5 1 1.5 2 2.5 2.5l.5-.5c.3-.3.7-.3 1-.1l1.5 1c.3.2.4.6.2.9z"/></svg>
+    <span class="hidden md:inline text-sm font-medium">Chat on WhatsApp</span>
+  </a>
+</main>
+
+<!-- Scripts: GSAP, ScrollTrigger, Swiper -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  (function(){
+    "use strict";
+    
+    // register plugins
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // ------ PERFORMANCE: will-change optimized, no jank -------
+    
+    // HERO ANIMATION (staggered text)
+    const heroTl = gsap.timeline();
+    heroTl.fromTo(".hero-title", 
+      { y: 80, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" }
+    )
+    .fromTo(".hero-sub", 
+      { y: 40, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 1, ease: "power2.out" }, 
+      "-=0.6"
+    )
+    .fromTo(".hero-cta", 
+      { opacity: 0, y: 20 }, 
+      { opacity: 1, y: 0, duration: 0.8 }, 
+      "-=0.3"
+    );
+    
+    // Sticky header transition
+    const header = document.getElementById('mainHeader');
+    ScrollTrigger.create({
+      start: 'top -80',
+      end: 99999,
+      toggleClass: { targets: header, className: 'nav-blur' },
+      onUpdate: (self) => {
+        if (self.direction === 1 && self.scrollY > 50) {
+          header.classList.add('nav-blur');
+        } else if (self.scrollY < 20) {
+          header.classList.remove('nav-blur');
+        }
+      }
+    });
+    
+    // STATS COUNTER (triggered on view)
+    const statNumbers = document.querySelectorAll('.stat-number');
+    statNumbers.forEach(el => {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      let counted = false;
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        onEnter: () => {
+          if (!counted) {
+            counted = true;
+            gsap.to(el, {
+              innerText: target,
+              duration: 2,
+              snap: { innerText: 1 },
+              ease: "power2.out",
+              onUpdate: function() { this.innerText = Math.round(this.targets()[0].innerText); }
+            });
+          }
+        }
+      });
+    });
+    
+    // STAGGERED VALUES (Values & Amenities)
+    gsap.from('.value-card', {
+      scrollTrigger: {
+        trigger: '#values',
+        start: 'top 70%',
+        toggleActions: 'play none none none'
+      },
+      opacity: 0,
+      y: 50,
+      duration: 0.9,
+      stagger: 0.2,
+      ease: 'power3.out'
+    });
+    
+    // SPLIT SCROLL: parallax on right images (subtle)
+    gsap.utils.toArray('.image-stack img').forEach(img => {
+      gsap.fromTo(img, 
+        { scale: 1.1, y: 20 },
+        {
+          scrollTrigger: {
+            trigger: img,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2
+          },
+          scale: 1,
+          y: -20,
+          ease: 'none'
+        }
+      );
+    });
+    
+    // FAQ ACCORDION (only one open, smooth)
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      const icon = question.querySelector('span');
+      
+      question.addEventListener('click', () => {
+        const isHidden = answer.classList.contains('hidden');
+        
+        // close all others
+        faqItems.forEach(i => {
+          i.querySelector('.faq-answer').classList.add('hidden');
+          i.querySelector('.faq-question span').textContent = '+';
+        });
+        
+        if (isHidden) {
+          answer.classList.remove('hidden');
+          icon.textContent = '–';
+          // smooth height animation via GSAP
+          gsap.fromTo(answer, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.4, ease: 'power2.out' });
+        } else {
+          answer.classList.add('hidden');
+          icon.textContent = '+';
+        }
+      });
+    });
+    
+    // MOBILE MENU (GSAP animated overlay)
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const lines = document.querySelectorAll('.hamburger-line');
+    let menuOpen = false;
+    
+    menuToggle.addEventListener('click', () => {
+      if (!menuOpen) {
+        mobileMenu.style.pointerEvents = 'auto';
+        gsap.to(mobileMenu, { opacity: 1, duration: 0.5, ease: 'power3.out' });
+        gsap.to(lines[0], { rotate: 45, y: 6, duration: 0.3 });
+        gsap.to(lines[1], { opacity: 0, duration: 0.2 });
+        gsap.to(lines[2], { rotate: -45, y: -6, duration: 0.3, width: 24 });
+      } else {
+        gsap.to(mobileMenu, { opacity: 0, duration: 0.4, ease: 'power2.in', onComplete: () => {
+          mobileMenu.style.pointerEvents = 'none';
+        }});
+        gsap.to(lines[0], { rotate: 0, y: 0, duration: 0.3 });
+        gsap.to(lines[1], { opacity: 1, duration: 0.2 });
+        gsap.to(lines[2], { rotate: 0, y: 0, width: 20, duration: 0.3 });
+      }
+      menuOpen = !menuOpen;
+    });
+    
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        gsap.to(mobileMenu, { opacity: 0, duration: 0.3, onComplete: ()=> mobileMenu.style.pointerEvents = 'none' });
+        menuOpen = false;
+        gsap.to(lines[0], { rotate: 0, y: 0 });
+        gsap.to(lines[1], { opacity: 1 });
+        gsap.to(lines[2], { rotate: 0, y: 0, width: 20 });
+      });
+    });
+    
+    // SWIPER: 25 PROPERTY CARDS
+    const swiperWrapper = document.querySelector('.propertySwiper .swiper-wrapper');
+    // create 25 cards
+    for (let i = 1; i <= 25; i++) {
+      const card = document.createElement('div');
+      card.className = 'swiper-slide';
+      card.innerHTML = `
+        <div class="group relative overflow-hidden rounded-sm h-[500px] md:h-[600px] w-full">
+          <img src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=2" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform"
+               loading="lazy"
+               alt="Property ${i}">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 md:p-8 text-white">
+            <span class="text-xs uppercase tracking-[0.3em] text-[#C2A46A]">Villa ${String.fromCharCode(64 + (i%26 || 26))}</span>
+            <h3 class="cinzel text-3xl mt-2">Serenity ${i}</h3>
+            <p class="text-white/70 text-sm mt-2 max-w-xs">Panoramic views, private garden — ${300 + i*20} sqm</p>
+          </div>
+        </div>
+      `;
+      swiperWrapper.appendChild(card);
+    }
+    
+    // init swiper
+    const swiper = new Swiper('.propertySwiper', {
+      slidesPerView: 1.2,
+      spaceBetween: 20,
+      centeredSlides: false,
+      loop: true,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      speed: 800,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      breakpoints: {
+        768: { slidesPerView: 2.2, spaceBetween: 30 },
+        1024: { slidesPerView: 3, spaceBetween: 40 }
+      },
+      watchOverflow: true,
+      preventClicks: true
+    });
+    
+    // Smooth reveal for sections on scroll (fade up)
+    gsap.utils.toArray('section').forEach(section => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        ease: 'power2.out'
+      });
+    });
+    
+    // parallax on hero image
+    gsap.to('#home .absolute.inset-0', {
+      y: 100,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#home',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1
+      }
+    });
+    
+    // ensure no layout shift
+    window.addEventListener('load', () => {
+      ScrollTrigger.refresh();
+    });
+    
+  })();
+</script>
+<!-- small style for line animation fix -->
+<style>
+  .nav-blur { background: rgba(13,13,13,0.65) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .hamburger-line { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .faq-answer { transition: all 0.3s; }
+</style>
+</body>
+</html>
